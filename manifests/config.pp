@@ -19,7 +19,7 @@ class opendkim::config {
     }
   }
 
-  if fact('os.family') == 'FreeBSD' {
+  if $facts['os']['family'] == 'FreeBSD' {
     file_line {
       default:
         path => '/etc/rc.conf',
@@ -36,7 +36,7 @@ class opendkim::config {
   }
 
   $_piddir = dirname($opendkim::pidfile)
-  if fact('os.family') == 'RedHat' {
+  if $facts['os']['family'] == 'RedHat' {
     systemd::manage_dropin { "${opendkim::service_name}.service.d/RuntimeDirectory.conf":
       unit          => "${opendkim::service_name}.service",
       filename      => 'RuntimeDirectory.conf',
